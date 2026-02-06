@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Коммерческое предложение по разработке веб-приложения для архитекторов и исполнителей">
+    <title>Коммерческое предложение | Разработка веб-приложения</title>
+
+    <script>
+        var initOpts = {
+            projectKey: "sTXgRf1CJPguEC8hHiFg",
+            defaultInputMode: 2,
+            obscureTextNumbers: false,
+            obscureTextEmails: true,
+        };
+        var startOpts = { userID: "" };
+        (function (A, s, a, y, e, r) {
+            r = window.OpenReplay = [e, r, y, [s - 1, e]];
+            s = document.createElement('script'); s.src = A; s.async = !a;
+            document.getElementsByTagName('head')[0].appendChild(s);
+            r.start = function (v) { r.push([0]) };
+            r.stop = function (v) { r.push([1]) };
+            r.setUserID = function (id) { r.push([2, id]) };
+            r.setUserAnonymousID = function (id) { r.push([3, id]) };
+            r.setMetadata = function (k, v) { r.push([4, k, v]) };
+            r.event = function (k, p, i) { r.push([5, k, p, i]) };
+            r.issue = function (k, p) { r.push([6, k, p]) };
+            r.isActive = function () { return false };
+            r.getSessionToken = function () { };
+        })("//static.openreplay.com/latest/openreplay.js", 1, 0, initOpts, startOpts);
+    </script>
+
+    <style>
+        /* === ROOT VARIABLES === */
+        :root {
+            --color-primary: #2C3E50;
+            --color-accent: #3498DB;
+            --color-text: #2D3748;
+            --color-text-light: #718096;
+            --color-bg: #FFFFFF;
+            --color-bg-light: #F7FAFC;
+            --color-border: #E2E8F0;
+            --color-success: #48BB78;
+            --color-warning: #ED8936;
+            --color-highlight: #EDF2F7;
+
+            --font-sans: 'Inter', 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08);
+
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* === RESET & BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-bg-light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .fade-in-up:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .fade-in-up:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in-up:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .fade-in-up:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .fade-in-up:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .fade-in-up:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        /* === CONTAINER === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* === HEADER === */
+        header {
+            background-color: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--spacing-lg) 0;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            letter-spacing: -0.02em;
+        }
+
+        /* === MAIN CONTENT === */
+        main {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        section {
+            background-color: var(--color-bg);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+            border: 1px solid var(--color-border);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: -0.01em;
+        }
+
+        /* === INTRO === */
+        .intro-text {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* === PROJECT ZONES === */
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .zone-card {
+            padding: var(--spacing-md);
+            background-color: var(--color-highlight);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--color-accent);
+            transition: var(--transition);
+        }
+
+        .zone-card:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .zone-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .zone-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .zone-card li {
+            padding: 0.375rem 0;
+            color: var(--color-text-light);
+            position: relative;
+            padding-left: 1.25rem;
+        }
+
+        .zone-card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        /* === SECTIONS BREAKDOWN === */
+        .section-item {
+            padding: var(--spacing-md);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+            transition: var(--transition);
+        }
+
+        .section-item:hover {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-sm);
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .section-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .badge-low {
+            background-color: #C6F6D5;
+            color: #22543D;
+        }
+
+        .badge-medium {
+            background-color: #FED7AA;
+            color: #7C2D12;
+        }
+
+        .badge-high {
+            background-color: #FED7E2;
+            color: #702459;
+        }
+
+        .badge-time {
+            background-color: var(--color-highlight);
+            color: var(--color-text);
+        }
+
+        .section-description {
+            color: var(--color-text-light);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .section-note {
+            background-color: #FEF3C7;
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            color: #78350F;
+            border-left: 3px solid #F59E0B;
+        }
+
+        /* === KEY METRICS === */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.9;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* === EXCLUSIONS === */
+        .exclusions-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-sm);
+        }
+
+        .exclusions-list li {
+            padding: var(--spacing-sm);
+            background-color: var(--color-highlight);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            position: relative;
+            padding-left: 2rem;
+        }
+
+
+
+        /* === WORK FORMAT TIMELINE === */
+        .timeline {
+            position: relative;
+            padding-left: var(--spacing-lg);
+        }
+
+
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--spacing-md);
+            padding-left: var(--spacing-md);
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            border: 3px solid var(--color-bg);
+            box-shadow: 0 0 0 2px var(--color-accent);
+        }
+
+        .timeline-item p {
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* === CTA === */
+        .cta-section {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-2xl);
+            border: none;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cta-text {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: white;
+            color: #667EEA;
+            font-weight: 600;
+            font-size: 1.125rem;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 2px solid white;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-2xl);
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9375rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            section {
+                padding: var(--spacing-md);
+            }
+
+            .metric-value {
+                font-size: 1.75rem;
+            }
+
+            .section-meta {
+                width: 100%;
+            }
+
+            .zones-grid,
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section {
+                padding: var(--spacing-lg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--spacing-sm);
+            }
+
+            .exclusions-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header style="margin-bottom: 20px;">
+        <div class="container">
+            <div class="header-content">
+                <h1>Коммерческое предложение</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <!-- INTRO -->
+        <section class="fade-in-up">
+            <p class="intro-text">Добрый день!</p>
+            <p class="intro-text">В рамках разработки приложения реализуем комплексную платформу для взаимодействия
+                архитекторов и исполнителей.</p>
+        </section>
+
+        <!-- PROJECT ZONES -->
+        <section class="fade-in-up">
+            <h2>Структура проекта</h2>
+            <p style="margin-bottom: var(--spacing-md); color: var(--color-text-light);">
+                Проект разделен на две ключевые зоны для обеспечения безопасности и удобства пользователей
+            </p>
+            <div class="zones-grid">
+                <article class="zone-card">
+                    <h3>Публичные разделы</h3>
+                    <ul>
+                        <li>Главная</li>
+                        <li>Каталог</li>
+                        <li>Процесс производства</li>
+                        <li>Карта</li>
+                    </ul>
+                </article>
+                <article class="zone-card">
+                    <h3>Закрытая зона</h3>
+                    <ul>
+                        <li>Личный кабинет архитектора</li>
+                        <li>Проекты</li>
+                        <li>Чат</li>
+                        <li>Загрузки проектов</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTIONS BREAKDOWN -->
+        <section class="fade-in-up">
+            <h2>Разделы → Сложность → Время</h2>
+
+            <article class="section-item">
+                <div class="section-header">
+                    <div class="section-title">Авторизация и роли (архитектор/исполнитель)</div>
+                    <div class="section-meta">
+                        <span class="badge badge-medium">Средняя</span>
+                        <span class="badge badge-time">3-5 дней</span>
+                    </div>
+                </div>
+                <p class="section-description">
+                    Система доступа для разных типов пользователей. Настройка безопасности и прав доступа к данным
+                </p>
+                <div class="section-note">
+                    <strong>Требует проработки:</strong> определение формата регистрации и специфических требований к
+                    безопасности
+                </div>
+            </article>
+
+            <article class="section-item">
+                <div class="section-header">
+                    <div class="section-title">Главная страница</div>
+                    <div class="section-meta">
+                        <span class="badge badge-low">Низкая</span>
+                        <span class="badge badge-time">1 день</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="section-item">
+                <div class="section-header">
+                    <div class="section-title">Чат проекта</div>
+                    <div class="section-meta">
+                        <span class="badge badge-high">Высокая</span>
+                        <span class="badge badge-time">10-12 дней</span>
+                    </div>
+                </div>
+                <p class="section-description">
+                    Система мгновенного обмена сообщениями. Отображение статусов доставки, вложений и превью медиафайлов
+                </p>
+            </article>
+
+            <article class="section-item">
+                <div class="section-header">
+                    <div class="section-title">Каталог материалов</div>
+                    <div class="section-meta">
+                        <span class="badge badge-medium">Средняя</span>
+                        <span class="badge badge-time">3-5 дней</span>
+                    </div>
+                </div>
+                <div class="section-note">
+                    <strong>Требует уточнения:</strong> как будет происходить наполнение (нужна ли встроенная CMS или
+                    импорт данных)
+                </div>
+            </article>
+
+            <article class="section-item">
+                <div class="section-header">
+                    <div class="section-title">Рабочее пространство архитектора (Личный кабинет)</div>
+                    <div class="section-meta">
+                        <span class="badge badge-high">Высокая</span>
+                        <span class="badge badge-time">7-10 дней</span>
+                    </div>
+                </div>
+                <p class="section-description">
+                    Полноценная рабочая среда: создание/ведение проектов, загрузки исходников
+                </p>
+            </article>
+
+            <article class="section-item">
+                <div class="section-header">
+                    <div class="section-title">Интерактивная карта объектов</div>
+                    <div class="section-meta">
+                        <span class="badge badge-high">Высокая</span>
+                        <span class="badge badge-time">7-10 дней</span>
+                    </div>
+                </div>
+                <p class="section-description">
+                    Работа с географическими данными. Обеспечение быстрой работы карты при большом количестве объектов и
+                    сложной фильтрации.
+                </p>
+                <div class="section-note">
+                    <strong>Требует проработки</strong>
+                </div>
+            </article>
+        </section>
+
+        <!-- KEY METRICS -->
+        <section class="fade-in-up">
+            <h2>Ключевые показатели</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Ориентировочная стоимость</div>
+                    <div class="metric-value">550 000 - 600 000 ₽</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Ориентировочные сроки</div>
+                    <div class="metric-value">2 месяца</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXCLUSIONS -->
+        <section class="fade-in-up">
+            <h2>Что не входит в стоимость</h2>
+            <ul class="exclusions-list">
+                <li>Хостинг</li>
+                <li>Админ-панель (интерфейс управления системой)</li>
+                <li>Проверка загружаемых файлов</li>
+                <li>SEO оптимизация</li>
+            </ul>
+        </section>
+
+        <!-- WORK FORMAT -->
+        <section class="fade-in-up">
+            <h2>Формат работы</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <p><strong>Еженедельное демо</strong> — регулярная демонстрация прогресса разработки</p>
+                </div>
+                <div class="timeline-item">
+                    <p><strong>Предоплата </strong>: 30% перед стартом работ. <br>
+                        <strong>Второй платеж:</strong> по
+                        завершении первого
+                        месяца
+                        работ. <br> <strong>Финальный платеж:</strong> по окончании проекта
+                    </p>
+                </div>
+                <div class="timeline-item">
+                    <p><strong>Изменения требований</strong> после согласования оцениваются отдельно и двигают сроки</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section fade-in-up">
+            <h2>Следующие шаги</h2>
+            <p class="cta-text">
+                Предлагаем созвониться на следующей неделе. Мы обсудим детали по регистрации пользователей,
+                наполнению каталога и функционалу карты, чтобы финализировать техническое задание
+            </p>
+            <a href="https://t.me/ntquilty" class="cta-button">
+                Написать в Telegram
+            </a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Все права защищены</p>
+        </div>
+    </footer>
+</body>
+
+</html>
